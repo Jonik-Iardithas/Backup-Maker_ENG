@@ -262,14 +262,10 @@ function Test-Ident ([string]$PathA, [string]$PathB)
 
 function Test-Parent ([string]$PathA, [string]$PathB)
     {
-        While ((Split-Path -Path $PathA -Parent) -ne ((Split-Path -Path $PathA -Qualifier) + "\"))
-            {
-                $PathA = Split-Path -Path $PathA -Parent
-            }
-        While ((Split-Path -Path $PathB -Parent) -ne ((Split-Path -Path $PathB -Qualifier) + "\"))
-            {
-                $PathB = Split-Path -Path $PathB -Parent
-            }
+        $DSC = [System.IO.Path]::DirectorySeparatorChar
+
+        $PathA = $PathA.Split($DSC)[0..1] -join $DSC
+        $PathB = $PathB.Split($DSC)[0..1] -join $DSC
 
         return $PathA -eq $PathB
     }
